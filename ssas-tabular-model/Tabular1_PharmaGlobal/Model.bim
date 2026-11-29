@@ -1,0 +1,438 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "pt-PT",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/localhost;PharmaGlobalBI2026",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "localhost",
+            "database": "PharmaGlobalBI2026"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "Windows",
+          "kind": "SQL",
+          "path": "localhost;PharmaGlobalBI2026",
+          "Username": "",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "vw_Compras",
+        "columns": [
+          {
+            "name": "COD_LINHA",
+            "dataType": "string",
+            "sourceColumn": "COD_LINHA"
+          },
+          {
+            "name": "COD_FORNECEDOR",
+            "dataType": "string",
+            "sourceColumn": "COD_FORNECEDOR"
+          },
+          {
+            "name": "COD_ARTIGO",
+            "dataType": "int64",
+            "sourceColumn": "COD_ARTIGO"
+          },
+          {
+            "name": "COD_ARMAZEM",
+            "dataType": "string",
+            "sourceColumn": "COD_ARMAZEM"
+          },
+          {
+            "name": "QUANTIDADE_MOVIMENTADA",
+            "dataType": "int64",
+            "sourceColumn": "QUANTIDADE_MOVIMENTADA"
+          },
+          {
+            "name": "VALOR_MOVIMENTADO",
+            "dataType": "int64",
+            "sourceColumn": "VALOR_MOVIMENTADO"
+          },
+          {
+            "name": "DATA_COMPRA",
+            "dataType": "dateTime",
+            "sourceColumn": "DATA_COMPRA"
+          },
+          {
+            "name": "TIPO_MOVIMENTO",
+            "dataType": "string",
+            "sourceColumn": "TIPO_MOVIMENTO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_vw_Compras = Source{[Schema=\"dbo\",Item=\"vw_Compras\"]}[Data]",
+                "in",
+                "    dbo_vw_Compras"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_Consumos",
+        "columns": [
+          {
+            "name": "COD_LINHA",
+            "dataType": "string",
+            "sourceColumn": "COD_LINHA"
+          },
+          {
+            "name": "COD_CCU",
+            "dataType": "string",
+            "sourceColumn": "COD_CCU"
+          },
+          {
+            "name": "COD_ARTIGO",
+            "dataType": "int64",
+            "sourceColumn": "COD_ARTIGO"
+          },
+          {
+            "name": "COD_ARMAZEM",
+            "dataType": "string",
+            "sourceColumn": "COD_ARMAZEM"
+          },
+          {
+            "name": "QUANTIDADE_MOVIMENTADA",
+            "dataType": "int64",
+            "sourceColumn": "QUANTIDADE_MOVIMENTADA"
+          },
+          {
+            "name": "VALOR_MOVIMENTADO",
+            "dataType": "int64",
+            "sourceColumn": "VALOR_MOVIMENTADO"
+          },
+          {
+            "name": "DATA_MOVIMENTO",
+            "dataType": "dateTime",
+            "sourceColumn": "DATA_MOVIMENTO"
+          },
+          {
+            "name": "TIPO_MOVIMENTO",
+            "dataType": "string",
+            "sourceColumn": "TIPO_MOVIMENTO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_vw_Consumos = Source{[Schema=\"dbo\",Item=\"vw_Consumos\"]}[Data]",
+                "in",
+                "    dbo_vw_Consumos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RawArmazens",
+        "columns": [
+          {
+            "name": "COD_ARMAZEM",
+            "dataType": "string",
+            "sourceColumn": "COD_ARMAZEM"
+          },
+          {
+            "name": "COD_UNIDADE_HOSPITALAR",
+            "dataType": "string",
+            "sourceColumn": "COD_UNIDADE_HOSPITALAR"
+          },
+          {
+            "name": "ATIVO",
+            "dataType": "boolean",
+            "sourceColumn": "ATIVO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_RawArmazens = Source{[Schema=\"dbo\",Item=\"RawArmazens\"]}[Data]",
+                "in",
+                "    dbo_RawArmazens"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RawArtigos",
+        "columns": [
+          {
+            "name": "COD_ARTIGO",
+            "dataType": "string",
+            "sourceColumn": "COD_ARTIGO"
+          },
+          {
+            "name": "DESCRICAO",
+            "dataType": "string",
+            "sourceColumn": "DESCRICAO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_RawArtigos = Source{[Schema=\"dbo\",Item=\"RawArtigos\"]}[Data]",
+                "in",
+                "    dbo_RawArtigos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RawCentrosCusto",
+        "columns": [
+          {
+            "name": "COD_CCU",
+            "dataType": "string",
+            "sourceColumn": "COD_CCU"
+          },
+          {
+            "name": "CCU_DESIGN",
+            "dataType": "string",
+            "sourceColumn": "CCU_DESIGN"
+          },
+          {
+            "name": "NS",
+            "dataType": "int64",
+            "sourceColumn": "NS"
+          },
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id"
+          },
+          {
+            "name": "Group",
+            "dataType": "int64",
+            "sourceColumn": "Group"
+          },
+          {
+            "name": "GROUP_DESCR",
+            "dataType": "string",
+            "sourceColumn": "GROUP_DESCR"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_RawCentrosCusto = Source{[Schema=\"dbo\",Item=\"RawCentrosCusto\"]}[Data]",
+                "in",
+                "    dbo_RawCentrosCusto"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RawFornecedores",
+        "columns": [
+          {
+            "name": "COD_FORNECEDOR",
+            "dataType": "string",
+            "sourceColumn": "COD_FORNECEDOR"
+          },
+          {
+            "name": "NOME_FORNECEDOR",
+            "dataType": "string",
+            "sourceColumn": "NOME_FORNECEDOR"
+          },
+          {
+            "name": "PAIS",
+            "dataType": "string",
+            "sourceColumn": "PAIS"
+          },
+          {
+            "name": "PORTES",
+            "dataType": "string",
+            "sourceColumn": "PORTES"
+          },
+          {
+            "name": "AVALIACAO",
+            "dataType": "double",
+            "sourceColumn": "AVALIACAO"
+          },
+          {
+            "name": "ATIVO",
+            "dataType": "boolean",
+            "sourceColumn": "ATIVO"
+          },
+          {
+            "name": "DATA_INATIVACAO",
+            "dataType": "dateTime",
+            "sourceColumn": "DATA_INATIVACAO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_RawFornecedores = Source{[Schema=\"dbo\",Item=\"RawFornecedores\"]}[Data]",
+                "in",
+                "    dbo_RawFornecedores"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimData",
+        "columns": [
+          {
+            "name": "Data",
+            "dataType": "dateTime",
+            "sourceColumn": "Data"
+          },
+          {
+            "name": "Ano",
+            "dataType": "int64",
+            "sourceColumn": "Ano"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "NomeMes",
+            "dataType": "string",
+            "sourceColumn": "NomeMes"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/localhost;PharmaGlobalBI2026\",",
+                "    dbo_DimData = Source{[Schema=\"dbo\",Item=\"DimData\"]}[Data]",
+                "in",
+                "    dbo_DimData"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "0c728529-82ef-4260-a13d-c247cc5fe4e1",
+        "fromTable": "vw_Compras",
+        "fromColumn": "COD_ARTIGO",
+        "toTable": "RawArtigos",
+        "toColumn": "COD_ARTIGO"
+      },
+      {
+        "name": "68f444d9-5bcf-42bb-9d29-6933e063edb4",
+        "fromTable": "vw_Compras",
+        "fromColumn": "COD_FORNECEDOR",
+        "toTable": "RawFornecedores",
+        "toColumn": "COD_FORNECEDOR"
+      },
+      {
+        "name": "854cd1eb-aacf-49c7-8f86-916030c67640",
+        "fromTable": "vw_Consumos",
+        "fromColumn": "COD_ARTIGO",
+        "toTable": "RawArtigos",
+        "toColumn": "COD_ARTIGO"
+      },
+      {
+        "name": "1a47fb31-b1a1-413c-9128-80a2f0938cd0",
+        "fromTable": "vw_Consumos",
+        "fromColumn": "COD_ARMAZEM",
+        "toTable": "RawArmazens",
+        "toColumn": "COD_ARMAZEM"
+      },
+      {
+        "name": "e69690a7-f63d-436a-b7e9-695029feead6",
+        "fromTable": "vw_Consumos",
+        "fromColumn": "COD_CCU",
+        "toTable": "RawCentrosCusto",
+        "toColumn": "COD_CCU"
+      },
+      {
+        "name": "fbdbd94f-54cd-48c0-a360-09f4c34eb2ff",
+        "fromTable": "vw_Consumos",
+        "fromColumn": "DATA_MOVIMENTO",
+        "toTable": "DimData",
+        "toColumn": "Data"
+      },
+      {
+        "name": "31d6e8ca-ffdb-47cb-a24d-d9446ad95c26",
+        "fromTable": "vw_Compras",
+        "fromColumn": "DATA_COMPRA",
+        "toTable": "DimData",
+        "toColumn": "Data"
+      },
+      {
+        "name": "3960e27d-8174-4c94-81b3-b3c6da1c9da7",
+        "fromTable": "vw_Compras",
+        "fromColumn": "COD_ARMAZEM",
+        "toTable": "RawArmazens",
+        "toColumn": "COD_ARMAZEM"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
